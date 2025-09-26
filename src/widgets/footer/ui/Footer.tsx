@@ -15,10 +15,10 @@ import appstore from "@/shared/assets/appstore.svg";
 export const Footer = memo(() => {
   return (
     <footer className=" text-gray-300 py-10 bg-black">
-      <div className="container mx-auto  rounded-xl px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 bg-[#111111]">
+      <div className="container mx-auto  rounded-xl px-6 py-10 grid grid-cols-2 sm:justify-center sm:grid-cols-2 md:grid-cols-4 gap-8 bg-[#111111]">
         <div className="space-y-4">
           <img src={footerlogo} alt="footerlogo" className="w-24" />
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3"> 
             <img
               src={playmarket}
               alt="Google Play"

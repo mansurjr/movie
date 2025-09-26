@@ -5,14 +5,16 @@ import { FreeMode, Navigation, Thumbs } from "swiper/modules";
 import "swiper/swiper-bundle.css";
 import { createImageUrl } from "@/shared/utils";
 import { FaPlay } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import type { Swiper as SwiperType } from "swiper";
 
 interface Props {
   movies: IMovie[];
 }
 
 export const Hero: FC<Props> = memo(({ movies }) => {
-  const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
-  console.log(movies);
+  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+  const navigate = useNavigate();
 
   return (
     <div className="container mx-auto px-4">
@@ -33,8 +35,7 @@ export const Hero: FC<Props> = memo(({ movies }) => {
           navigation
           thumbs={{ swiper: thumbsSwiper }}
           modules={[FreeMode, Navigation, Thumbs]}
-          className="mySwiper2"
-        >
+          className="mySwiper2">
           {movies?.map((movie) => (
             <SwiperSlide key={movie.id}>
               <div
@@ -44,8 +45,7 @@ export const Hero: FC<Props> = memo(({ movies }) => {
                     movie?.backdrop_path
                   )})`,
                 }}
-                title={movie.title}
-              >
+                title={movie.title}>
                 <div className="text-center max-w-4xl px-6">
                   <h2 className="text-white text-4xl font-bold drop-shadow-lg mb-4">
                     {movie.title}
@@ -61,7 +61,9 @@ export const Hero: FC<Props> = memo(({ movies }) => {
                     </span>
                   </div>
 
-                  <button className="bg-white py-4 px-8 text-py font-semibold flex items-center gap-3 rounded-xl cursor-pointer mx-auto hover:bg-gray-100 transition-colors">
+                  <button
+                    onClick={() => navigate(`/movie/${movie.id}`)}
+                    className="bg-white py-4 px-8 text-py font-semibold flex items-center gap-3 rounded-xl cursor-pointer mx-auto hover:bg-gray-100 transition-colors">
                     <FaPlay className="text-lg" />
                     Смотреть
                   </button>
@@ -95,14 +97,12 @@ export const Hero: FC<Props> = memo(({ movies }) => {
               slidesPerView: 6,
             },
           }}
-          className="thumbs-swiper"
-        >
+          className="thumbs-swiper">
           {movies?.map((movie) => (
             <SwiperSlide key={movie.id} className="cursor-pointer">
               <div
                 className="w-[108px] h-[64px] overflow-hidden rounded-lg mx-auto"
-                title={movie.title}
-              >
+                title={movie.title}>
                 <img
                   src={createImageUrl(movie.backdrop_path)}
                   alt={movie.title}

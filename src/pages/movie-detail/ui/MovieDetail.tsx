@@ -15,7 +15,7 @@ export const MovieDetail = memo(() => {
       <Outlet />
 
       <div className="container mt-10">
-        <Title>Similar movies</Title>
+        <Title className="">Similar movies</Title>
       </div>
       <MovieList movies={data?.results?.slice(0, 4)} />
     </div>

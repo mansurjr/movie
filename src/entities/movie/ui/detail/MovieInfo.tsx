@@ -21,7 +21,7 @@ export const MovieInfo: FC<Props> = memo(({ id }) => {
           <img
             src={createImageUrl(data.backdrop_path)}
             alt={data.title}
-            className="w-full max-h-[600px] object-contain"
+            className="w-full max-h-[600px] object-cover"
           />
         )}
       </section>
@@ -45,7 +45,7 @@ export const MovieInfo: FC<Props> = memo(({ id }) => {
         )}
       </section>
 
-      <section className="container flex overflow-x-auto gap-2 pb-4">
+      <section className="container flex overflow-x-auto gap-2 pb-4 scrollbar-hide">
         {imageData?.backdrops
           ?.slice(0, 20)
           .map((item: { file_path: string }, inx: number) => (

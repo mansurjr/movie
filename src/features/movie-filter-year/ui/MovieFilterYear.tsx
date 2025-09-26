@@ -1,4 +1,4 @@
-import { Select, ConfigProvider, theme } from "antd";
+import { Select, ConfigProvider } from "antd";
 import { memo } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -29,7 +29,6 @@ export const MovieFilterYear = memo(() => {
   return (
     <ConfigProvider
       theme={{
-        algorithm: theme.darkAlgorithm,
         token: {
           colorBgElevated: "#000",
           colorText: "#fff",
