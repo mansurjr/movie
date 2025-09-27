@@ -7,6 +7,7 @@ import { createImageUrl } from "@/shared/utils";
 import { FaPlay } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import type { Swiper as SwiperType } from "swiper";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   movies: IMovie[];
@@ -15,6 +16,7 @@ interface Props {
 export const Hero: FC<Props> = memo(({ movies }) => {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div className="container mx-auto px-4">
@@ -65,7 +67,7 @@ export const Hero: FC<Props> = memo(({ movies }) => {
                     onClick={() => navigate(`/movie/${movie.id}`)}
                     className="bg-white py-4 px-8 text-py font-semibold flex items-center gap-3 rounded-xl cursor-pointer mx-auto hover:bg-gray-100 transition-colors">
                     <FaPlay className="text-lg" />
-                    Смотреть
+                    {t("watch")}
                   </button>
                 </div>
               </div>

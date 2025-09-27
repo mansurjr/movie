@@ -38,8 +38,7 @@ export const MovieInfo: FC<Props> = memo(({ id }) => {
             href={data.homepage}
             target="_blank"
             rel="noreferrer"
-            className="text-blue-500 hover:underline"
-          >
+            className="text-blue-500 hover:underline">
             Official Website
           </a>
         )}
@@ -50,11 +49,13 @@ export const MovieInfo: FC<Props> = memo(({ id }) => {
           ?.slice(0, 20)
           .map((item: { file_path: string }, inx: number) => (
             <Image
+              preview={{
+                toolbarRender: () => null,
+              }}
               key={inx}
               className="min-w-[200px] rounded"
               src={createImageUrl(item.file_path)}
               alt={`${data?.title} backdrop ${inx + 1}`}
-              preview={true}
             />
           ))}
       </section>

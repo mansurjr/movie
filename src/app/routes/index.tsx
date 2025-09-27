@@ -3,7 +3,7 @@ import { useRoutes } from "react-router-dom";
 import MainLayout from "../layout/MainLayout";
 const Home = lazy(() => import("@/pages/home"));
 const Movie = lazy(() => import("@/pages/movie"));
-const Sessions = lazy(() => import("@/pages/sessions"));
+const Saved = lazy(() => import("@/pages/sessions"));
 const Tickets = lazy(() => import("@/pages/tickets"));
 const Search = lazy(() => import("@/pages/search"));
 const Cast = lazy(() => import("@/pages/movie-detail/cast"));
@@ -20,7 +20,7 @@ const AppRouter = () => {
       element: <MainLayout />,
       children: [
         { path: "", element: <Home /> },
-        { path: "/sessions", element: <Sessions /> },
+        { path: "/sessions", element: <Saved /> },
         { path: "/tickets", element: <Tickets /> },
         { path: "/search", element: <Search /> },
         { path: "/movie", element: <Movie /> },

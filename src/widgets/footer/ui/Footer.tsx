@@ -1,24 +1,34 @@
 import { memo } from "react";
-import { FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa";
-import { MdOutlineLocalMovies, MdTheaters } from "react-icons/md";
+import { useTranslation } from "react-i18next";
+import { IoDocumentTextOutline } from "react-icons/io5";
+import { RiAdvertisementFill } from "react-icons/ri";
+import {
+  FaQuestionCircle,
+  FaInstagram,
+  FaFacebook,
+  FaYoutube,
+} from "react-icons/fa";
+import {
+  MdContactPhone,
+  MdOutlineLocalMovies,
+  MdTheaters,
+} from "react-icons/md";
 import { TbMicrophone2 } from "react-icons/tb";
 import { GiBasketballBall } from "react-icons/gi";
-import { RiAdvertisementFill } from "react-icons/ri";
-import { FaQuestionCircle } from "react-icons/fa";
-import { MdContactPhone } from "react-icons/md";
-import { IoDocumentTextOutline } from "react-icons/io5";
 
 import playmarket from "@/shared/assets/play.png";
 import footerlogo from "@/shared/assets/logo.svg";
 import appstore from "@/shared/assets/appstore.svg";
 
 export const Footer = memo(() => {
+  const { t } = useTranslation();
+
   return (
-    <footer className=" text-gray-300 py-10 bg-black">
-      <div className="container mx-auto  rounded-xl px-6 py-10 grid grid-cols-2 sm:justify-center sm:grid-cols-2 md:grid-cols-4 gap-8 bg-[#111111]">
+    <footer className="text-gray-300 py-10 bg-black dark:bg-black">
+      <div className="container mx-auto rounded-xl px-6 py-10 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 bg-[#111111]">
         <div className="space-y-4">
-          <img src={footerlogo} alt="footerlogo" className="w-24" />
-          <div className="flex flex-col gap-3"> 
+          <img src={footerlogo} alt="footer logo" className="w-24" />
+          <div className="flex flex-col gap-3">
             <img
               src={playmarket}
               alt="Google Play"
@@ -33,53 +43,71 @@ export const Footer = memo(() => {
         </div>
 
         <div>
-          <h3 className="text-red-500 font-semibold mb-4">About Us</h3>
+          <h3 className="text-red-500 font-semibold mb-4">
+            {t("footer.about.title")}
+          </h3>
           <ul className="space-y-3">
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <IoDocumentTextOutline /> Public Offer
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <IoDocumentTextOutline />
+              {t("footer.about.publicOffer")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <RiAdvertisementFill /> Advertising
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <RiAdvertisementFill />
+              {t("footer.about.advertising")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <FaQuestionCircle /> F.A.Q
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <FaQuestionCircle />
+              {t("footer.about.faq")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <MdContactPhone /> Contacts
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <MdContactPhone />
+              {t("footer.about.contacts")}
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-red-500 font-semibold mb-4">Categories</h3>
+          <h3 className="text-red-500 font-semibold mb-4">
+            {t("footer.categories.title")}
+          </h3>
           <ul className="space-y-3">
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <MdOutlineLocalMovies /> Movies
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <MdOutlineLocalMovies />
+              {t("footer.categories.movies")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <MdTheaters /> Theater
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <MdTheaters />
+              {t("footer.categories.theater")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <TbMicrophone2 /> Concerts
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <TbMicrophone2 />
+              {t("footer.categories.concerts")}
             </li>
-            <li className="flex items-center text-red-700 gap-2 hover:text-red-500 cursor-pointer">
-              <GiBasketballBall /> Sports
+            <li className="flex items-center gap-2 cursor-pointer hover:text-red-500">
+              <GiBasketballBall />
+              {t("footer.categories.sports")}
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-red-500 font-semibold mb-4">Contact Us</h3>
-          <p className="text-red-500 font-semibold mb-4">+998 (91) 012-20-77</p>
-          <h3 className="text-red-500 font-semibold mb-3">Follow Us</h3>
-          <div className="flex text-red-500 space-x-4 text-2xl">
-            <a href="#" className="hover:text-red-500">
+          <h3 className="text-red-500 font-semibold mb-4">
+            {t("footer.contact.title")}
+          </h3>
+          <p className="text-red-500 font-semibold mb-4">
+            {t("footer.contact.phone")}
+          </p>
+          <h3 className="text-red-500 font-semibold mb-3">
+            {t("footer.contact.follow")}
+          </h3>
+          <div className="flex space-x-4 text-2xl text-red-500">
+            <a href="#" className="hover:text-red-400">
               <FaInstagram />
             </a>
-            <a href="#" className="hover:text-red-500">
+            <a href="#" className="hover:text-red-400">
               <FaFacebook />
             </a>
-            <a href="#" className="hover:text-red-500">
+            <a href="#" className="hover:text-red-400">
               <FaYoutube />
             </a>
           </div>
